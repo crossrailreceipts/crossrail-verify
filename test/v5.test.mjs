@@ -1,4 +1,4 @@
-// crr-verify CLI v5 (0.2.0) tests: native support for the saved public signing-keys JSON,
+// crossrail-verify CLI v5 (0.2.0) tests: native support for the saved public signing-keys JSON,
 // plus the CLI-level hardening carried forward from cli-v4 (offline try-all-keys, hostile-tag
 // output scrubbing, Coinbase Business USDC = 6). Self-contained: reads only files in this pack,
 // writes only to temporary directories. Offline only.
@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PACK = resolve(HERE, "..");
-const BIN = join(PACK, "bin", "crr-verify.mjs");
+const BIN = join(PACK, "bin", "crossrail-verify.mjs");
 const EXAMPLES = join(PACK, "examples");
 const LIVE_KEYS = join(EXAMPLES, "signing-keys-live.json");
 
@@ -81,10 +81,10 @@ test("v5 version is 0.2.0 everywhere and the -staged suffix is gone", () => {
   assert.equal(v.status, 0);
   assert.equal(v.stdout.trim(), "0.2.0");
   assert.equal(JSON.parse(readFileSync(join(PACK, "package.json"), "utf8")).version, "0.2.0");
-  for (const f of ["package.json", "bin/crr-verify.mjs", "README.md", "test/verify.test.mjs"]) {
+  for (const f of ["package.json", "bin/crossrail-verify.mjs", "README.md", "test/verify.test.mjs"]) {
     assert.equal(readFileSync(join(PACK, f), "utf8").includes("0.2.0-" + "staged"), false, f);
   }
-  assert.match(run([BIN, "--help"]).stdout, /crr-verify v0\.2\.0 /);
+  assert.match(run([BIN, "--help"]).stdout, /crossrail-verify v0\.2\.0 /);
 });
 
 test("v5 saved live signing-keys response has the observed shape and parses via --keys-file and --pubkey", () => {

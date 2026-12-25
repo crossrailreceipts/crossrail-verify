@@ -1,4 +1,4 @@
-# crr-verify
+# crossrail-verify
 
 Open-source, zero-dependency Ed25519 receipt verifier CLI for **Cross Rail Receipts** (`crossrailreceipts.com`).
 
@@ -17,13 +17,13 @@ Verify signed payment receipts offline against a public key (or JSON keyring) or
 
 ```bash
 # Verify a single x402 Base mainnet USDC receipt (6-decimal precision)
-node bin/crr-verify.mjs examples/x402-base-usdc.json --pubkey examples/test-pubkey.pem
+node bin/crossrail-verify.mjs examples/x402-base-usdc.json --pubkey examples/test-pubkey.pem
 
 # Verify with machine-readable JSON output for CI or quarter-close scripts
-node bin/crr-verify.mjs examples/x402-base-usdc.json --pubkey examples/test-pubkey.pem --json
+node bin/crossrail-verify.mjs examples/x402-base-usdc.json --pubkey examples/test-pubkey.pem --json
 
 # Verify a tampered receipt (exits with code 1)
-node bin/crr-verify.mjs examples/tampered-amount.json --pubkey examples/test-pubkey.pem
+node bin/crossrail-verify.mjs examples/tampered-amount.json --pubkey examples/test-pubkey.pem
 ```
 
 `--pubkey` accepts a file path or inline value in any of these formats:
@@ -38,7 +38,7 @@ Save the public key list once, then verify offline as often as you like:
 
 ```bash
 curl -s https://api.crossrailreceipts.com/functions/v1/signing-keys > keys.json
-node bin/crr-verify.mjs receipt.json --keys-file keys.json
+node bin/crossrail-verify.mjs receipt.json --keys-file keys.json
 ```
 
 `examples/signing-keys-live.json` is the public signing-keys response saved on Thu Dec 24, 2026. It holds public keys only.
@@ -48,18 +48,18 @@ node bin/crr-verify.mjs receipt.json --keys-file keys.json
 
 ```bash
 # Verify every line in a JSONL export
-node bin/crr-verify.mjs --batch examples/batch-sample.jsonl --pubkey examples/test-pubkey.pem
+node bin/crossrail-verify.mjs --batch examples/batch-sample.jsonl --pubkey examples/test-pubkey.pem
 
 # Verify every .json file in a directory
-node bin/crr-verify.mjs --batch ./exported-receipts/ --pubkey ./pubkey.pem --json
+node bin/crossrail-verify.mjs --batch ./exported-receipts/ --pubkey ./pubkey.pem --json
 ```
 
 ### Online verification (public no-key endpoint)
 
 ```bash
 # Verify by receipt ID or receipt JSON file (sends zero API keys or secrets)
-node bin/crr-verify.mjs rct_example_id --online
-node bin/crr-verify.mjs ./receipt.json --online --api-base https://api.crossrailreceipts.com/functions/v1/receipts-verify
+node bin/crossrail-verify.mjs rct_example_id --online
+node bin/crossrail-verify.mjs ./receipt.json --online --api-base https://api.crossrailreceipts.com/functions/v1/receipts-verify
 ```
 
 ## Supported Rails & Precision
@@ -97,7 +97,7 @@ npm run check
 
 A PASS or VALID result means the receipt's signature matches a key in the public keyring you checked against, and the signed fields have not changed since signing. In plain words: Cross Rail Receipts recorded a payment event for the rail, amount, and time shown, as reported by the source. A receipt is only as accurate as that source. It does not prove that a payment is final, settled, not refunded or reversed, or lawful. It is not tax, legal, or accounting advice.
 
-crr-verify is read-only. It never holds, receives, or moves funds.
+crossrail-verify is read-only. It never holds, receives, or moves funds.
 
 ## License
 

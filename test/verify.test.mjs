@@ -26,7 +26,7 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CLI_DIR = resolve(__dirname, "..");
-const BIN = resolve(CLI_DIR, "bin/crr-verify.mjs");
+const BIN = resolve(CLI_DIR, "bin/crossrail-verify.mjs");
 const EXAMPLES = resolve(CLI_DIR, "examples");
 
 function createKeyFixtures() {
@@ -338,7 +338,7 @@ test("DEFAULT_API_BASE points to live public receipts-verify route and batch mal
   assert.equal(DEFAULT_API_BASE, "https://api.crossrailreceipts.com/functions/v1/receipts-verify");
 
   const pub = resolve(EXAMPLES, "test-pubkey.pem");
-  const dir = await mkdtemp(resolve(tmpdir(), "crr-verify-bad-"));
+  const dir = await mkdtemp(resolve(tmpdir(), "crossrail-verify-bad-"));
   const badJsonl = resolve(dir, "bad.jsonl");
   await writeFile(badJsonl, "{not valid json\n", "utf8");
   let code = 0;
@@ -361,13 +361,13 @@ test("DEFAULT_API_BASE points to live public receipts-verify route and batch mal
 test("Legal B2: --help prints the signature meaning note and exits 0", () => {
   const out = execFileSync(process.execPath, [BIN, "--help"], { encoding: "utf8" });
   assert.match(out, /Note: VALID means the signature matches the recorded fields\. It does not prove payment settlement, finality, or that the payment was not reversed\./);
-  assert.match(out, /crr-verify v0\.2\.0\b/);
+  assert.match(out, /crossrail-verify v0\.2\.0\b/);
 });
 
 test("Legal B2: cli README includes the What a valid signature means section verbatim", async () => {
   const readme = await readFile(resolve(CLI_DIR, "README.md"), "utf8");
   assert.ok(readme.includes("## What a valid signature means"));
   assert.ok(readme.includes("It does not prove that a payment is final, settled, not refunded or reversed, or lawful. It is not tax, legal, or accounting advice."));
-  assert.ok(readme.includes("crr-verify is read-only. It never holds, receives, or moves funds."));
+  assert.ok(readme.includes("crossrail-verify is read-only. It never holds, receives, or moves funds."));
   assert.ok(readme.indexOf("## What a valid signature means") < readme.indexOf("## License"));
 });

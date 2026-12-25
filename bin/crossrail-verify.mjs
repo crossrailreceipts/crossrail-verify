@@ -16,14 +16,14 @@ import { formatBatchResult, formatSingleResult } from "../src/format.mjs";
 
 const VERSION = "0.2.0";
 
-const HELP_TEXT = `crr-verify v${VERSION} - Cross Rail Receipts Ed25519 receipt verifier (MIT)
+const HELP_TEXT = `crossrail-verify v${VERSION} - Cross Rail Receipts Ed25519 receipt verifier (MIT)
 
 Usage:
-  crr-verify <receipt.json> --pubkey <pubkey.pem|jwk|hex|b64url|keyring.json|keys-snapshot.json> [--json]
-  crr-verify <receipt.json> --keys-file <keyring.json|keys-snapshot.json|signing-keys.json> [--json]
-  crr-verify <receipt.json|rct_id> --online [--api-base <url>] [--timeout <ms>] [--json]
-  crr-verify --batch <dir-or-jsonl> --pubkey <pubkey|keyring.json|keys-snapshot.json> [--json]
-  crr-verify --batch <dir-or-jsonl> --online [--api-base <url>] [--json]
+  crossrail-verify <receipt.json> --pubkey <pubkey.pem|jwk|hex|b64url|keyring.json|keys-snapshot.json> [--json]
+  crossrail-verify <receipt.json> --keys-file <keyring.json|keys-snapshot.json|signing-keys.json> [--json]
+  crossrail-verify <receipt.json|rct_id> --online [--api-base <url>] [--timeout <ms>] [--json]
+  crossrail-verify --batch <dir-or-jsonl> --pubkey <pubkey|keyring.json|keys-snapshot.json> [--json]
+  crossrail-verify --batch <dir-or-jsonl> --online [--api-base <url>] [--json]
 
 Options:
   --pubkey <path-or-value>   Ed25519 public key (PEM, JWK, 64-char hex, 32-byte base64url/base64,

@@ -1,4 +1,4 @@
-// Human-readable and JSON formatters for crr-verify CLI output.
+// Human-readable and JSON formatters for crossrail-verify CLI output.
 // Strips control and Unicode bidi override characters before display.
 
 // v4 (G-B1): also strips U+061C ARABIC LETTER MARK. Used for text output and, since v4, for --json output.

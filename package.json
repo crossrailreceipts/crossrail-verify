@@ -1,0 +1,43 @@
+{
+  "name": "@crossrailreceipts/verify",
+  "version": "0.2.0",
+  "description": "Offline and online Ed25519 receipt verifier CLI for Cross Rail Receipts (x402, Coinbase Business, Stripe). Non-custodial, zero runtime dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Cross Rail Receipts",
+  "homepage": "https://crossrailreceipts.com/verify/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/crossrailreceipts/crr-verify.git"
+  },
+  "bin": {
+    "crr-verify": "./bin/crr-verify.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check bin/crr-verify.mjs src/*.mjs test/*.mjs"
+  },
+  "keywords": [
+    "x402",
+    "receipts",
+    "ed25519",
+    "verification",
+    "usdc",
+    "coinbase",
+    "stripe",
+    "cli"
+  ]
+}

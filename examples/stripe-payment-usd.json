@@ -1,0 +1,15 @@
+{
+  "public_id": "rct_example_stripe_01",
+  "rail": "stripe",
+  "agent": "billing-agent-03",
+  "task": "usage-overage",
+  "customer": "example-org-gamma",
+  "cost_center": "rev-ops",
+  "invoice_line": "stripe-meter-usd",
+  "tx_reference": "pi-stripe-example-01",
+  "amount_minor": "4900",
+  "currency": "USD",
+  "occurred_at": "2026-12-23T18:30:00Z",
+  "signature_alg": "Ed25519 v1",
+  "signature": "mIF_P6szoZuqIRZeq4VjVbgV27G4Wj5mAVGs36jRluK5OsPMi74Zhk0RGtO293nzv6Ahenfg0Y1vebkW_GdfBQ"
+}

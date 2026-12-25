@@ -1,0 +1,15 @@
+{
+  "public_id": "rct_example_x402_base_01",
+  "rail": "x402",
+  "agent": "research-agent-01",
+  "task": "fetch-market-quote",
+  "customer": "example-org-alpha",
+  "cost_center": "eng-agents",
+  "invoice_line": "api-micro-payments",
+  "tx_reference": "base-mainnet-example-tx-01",
+  "amount_minor": "1500001",
+  "currency": "USDC",
+  "occurred_at": "2026-12-23T18:00:00Z",
+  "signature_alg": "Ed25519 v1",
+  "signature": "9TMYVtMMt0jAXDSzlqZ263v1JdPqt1WzyRClkJDHnOazkQoTU7Lg0A6C-NNMd4am0YacEPCSDi9UjUyzQ22pBg"
+}

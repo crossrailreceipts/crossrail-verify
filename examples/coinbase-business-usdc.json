@@ -1,0 +1,15 @@
+{
+  "public_id": "rct_example_coinbase_01",
+  "rail": "coinbase",
+  "agent": "checkout-agent-02",
+  "task": "invoice-settlement",
+  "customer": "example-org-beta",
+  "cost_center": "ops-commerce",
+  "invoice_line": "coinbase-business-usdc",
+  "tx_reference": "cb-business-example-01",
+  "amount_minor": "25000000",
+  "currency": "USDC",
+  "occurred_at": "2026-12-23T18:15:00Z",
+  "signature_alg": "Ed25519 v1",
+  "signature": "OaLcXkZ_68FlykYIe8Q2JpVTfNaZukjEgxwmLrS3A2MKY4vITaj56ojpp3IzpWwpoPOi4WIZCzfauRQ32Jm0DQ"
+}

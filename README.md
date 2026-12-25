@@ -4,7 +4,7 @@ Open-source, zero-dependency Ed25519 receipt verifier CLI for **Cross Rail Recei
 
 Verify signed payment receipts offline against a public key (or JSON keyring) or online against the public no-key verification endpoint across **x402**, **Coinbase Business**, and **Stripe**.
 
-> **Version:** 0.2.0. Not yet published to npm or GitHub.
+> **Version:** 0.2.0. Live on GitHub at https://github.com/crossrailreceipts/crossrail-verify. Not yet published to npm.
 > **Non-custodial:** Read-only cryptographic record verification. Never holds, receives, or moves funds.
 
 ## Requirements

@@ -1,4 +1,4 @@
-// crossrail-verify CLI v5 (0.2.0) tests: native support for the saved public signing-keys JSON,
+// crossrail-verify CLI v5 (0.2.1) tests: native support for the saved public signing-keys JSON,
 // plus the CLI-level hardening carried forward from cli-v4 (offline try-all-keys, hostile-tag
 // output scrubbing, Coinbase Business USDC = 6). Self-contained: reads only files in this pack,
 // writes only to temporary directories. Offline only.
@@ -76,15 +76,15 @@ function cliVerify(dir, receipt, keysObj, flag = "--keys-file", pre = []) {
   return { status: r.status, out, err: r.stderr, raw: r.stdout };
 }
 
-test("v5 version is 0.2.0 everywhere and the -staged suffix is gone", () => {
+test("v5 version is 0.2.1 everywhere and the -staged suffix is gone", () => {
   const v = run([BIN, "--version"]);
   assert.equal(v.status, 0);
-  assert.equal(v.stdout.trim(), "0.2.0");
-  assert.equal(JSON.parse(readFileSync(join(PACK, "package.json"), "utf8")).version, "0.2.0");
+  assert.equal(v.stdout.trim(), "0.2.1");
+  assert.equal(JSON.parse(readFileSync(join(PACK, "package.json"), "utf8")).version, "0.2.1");
   for (const f of ["package.json", "bin/crossrail-verify.mjs", "README.md", "test/verify.test.mjs"]) {
     assert.equal(readFileSync(join(PACK, f), "utf8").includes("0.2.0-" + "staged"), false, f);
   }
-  assert.match(run([BIN, "--help"]).stdout, /crossrail-verify v0\.2\.0 /);
+  assert.match(run([BIN, "--help"]).stdout, /crossrail-verify v0\.2\.1 /);
 });
 
 test("v5 saved live signing-keys response has the observed shape and parses via --keys-file and --pubkey", () => {

@@ -14,7 +14,7 @@ import {
 } from "../src/verify.mjs";
 import { formatBatchResult, formatSingleResult } from "../src/format.mjs";
 
-const VERSION = "0.2.0";
+const VERSION = "0.2.1";
 
 const HELP_TEXT = `crossrail-verify v${VERSION} - Cross Rail Receipts Ed25519 receipt verifier (MIT)
 

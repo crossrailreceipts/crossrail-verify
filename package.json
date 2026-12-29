@@ -1,6 +1,6 @@
 {
   "name": "crossrail-verify",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Offline and online Ed25519 receipt verifier CLI for Cross Rail Receipts (x402, Coinbase Business, Stripe). Non-custodial, zero runtime dependencies.",
   "license": "MIT",
   "type": "module",

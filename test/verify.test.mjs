@@ -361,7 +361,7 @@ test("DEFAULT_API_BASE points to live public receipts-verify route and batch mal
 test("Legal B2: --help prints the signature meaning note and exits 0", () => {
   const out = execFileSync(process.execPath, [BIN, "--help"], { encoding: "utf8" });
   assert.match(out, /Note: VALID means the signature matches the recorded fields\. It does not prove payment settlement, finality, or that the payment was not reversed\./);
-  assert.match(out, /crossrail-verify v0\.2\.0\b/);
+  assert.match(out, /crossrail-verify v0\.2\.1\b/);
 });
 
 test("Legal B2: cli README includes the What a valid signature means section verbatim", async () => {
